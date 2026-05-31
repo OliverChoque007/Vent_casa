@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AltoHogar — Propiedades El Alto</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Animate.css (compatible con Bootstrap) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bs-primary: #1a3a5c;
+      --bs-primary-rgb: 26,58,92;
+      --gold: #c9a84c;
+      --gold-light: #f0c96a;
+    }
+
+    /* ── HERO ── */
+    .hero-section {
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 50%, #0d2b1a 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    /* floating shapes */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.15;
+      animation: floatShape 8s ease-in-out infinite;
+    }
+    .shape-1 { width:400px;height:400px;background:#c9a84c;top:-100px;right:-100px;animation-delay:0s; }
+    .shape-2 { width:300px;height:300px;background:#1a7a4c;bottom:-50px;left:-80px;animation-delay:3s; }
+    .shape-3 { width:200px;height:200px;background:#3a6cbf;top:40%;left:20%;animation-delay:6s; }
+    @keyframes floatShape {
+      0%,100%{transform:translateY(0) scale(1);}
+      50%{transform:translateY(-30px) scale(1.05);}
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+    .text-gold { color: var(--gold); }
+    .hero-badge {
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+    }
+
+    /* ── NAVBAR ── */
+    .navbar-brand { font-weight: 800; font-size: 1.4rem; letter-spacing: -0.5px; }
+    .navbar-scrolled {
+      background: rgba(13,27,42,0.97) !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    /* ── STATS ── */
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      transition: all .3s;
+    }
+    .stat-card:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-4px);
+    }
+    .stat-num {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── PROPERTY CARDS ── */
+    .property-card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all .4s cubic-bezier(.25,.8,.25,1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .property-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .property-card .card-img-top {
+      height: 260px;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .property-card:hover .card-img-top { transform: scale(1.08); }
+    .property-card .card-img-wrapper { overflow: hidden; }
+
+    .badge-tipo {
+      position: absolute; top: 14px; left: 14px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 5px 12px;
+      border-radius: 4px;
+    }
+    .badge-precio {
+      position: absolute; bottom: 14px; right: 14px;
+      background: rgba(13,27,42,0.9);
+      color: var(--gold);
+      font-weight: 800; font-size: 1rem;
+      padding: 6px 14px; border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+    .feature-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #f0f4f8; border-radius: 20px;
+      padding: 4px 12px; font-size: 12px; font-weight: 600;
+      color: #1a3a5c;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-divider {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+    }
+
+    /* ── CAROUSEL THUMBS ── */
+    .thumb-strip { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+    .thumb-strip img {
+      width:60px; height:45px; object-fit:cover;
+      border-radius:6px; cursor:pointer; opacity:.6;
+      transition: opacity .2s, transform .2s;
+      border: 2px solid transparent;
+    }
+    .thumb-strip img:hover, .thumb-strip img.active {
+      opacity:1; transform:scale(1.05);
+      border-color: var(--gold);
+    }
+
+    /* ── CONTACT FORM ── */
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label {
+      color: var(--gold);
+    }
+    .form-control:focus { border-color: var(--gold); box-shadow: 0 0 0 .25rem rgba(201,168,76,.2); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0d1b2a; font-weight: 700; border: none;
+      transition: all .25s;
+    }
+    .btn-gold:hover { transform:translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,.4); color:#0d1b2a; }
+
+    /* ── AVAILABILITY ── */
+    .avail-ok    { background:#d1fae5; border:1px solid #34d399; color:#065f46; border-radius:8px; padding:12px 16px; }
+    .avail-busy  { background:#fee2e2; border:1px solid #f87171; color:#991b1b; border-radius:8px; padding:12px 16px; }
+    .avail-check { background:#dbeafe; border:1px solid #60a5fa; color:#1e40af; border-radius:8px; padding:12px 16px; }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal { opacity:0; transform:translateY(40px); transition: all .6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── HERO 3D TILT ── */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform .1s linear;
+    }
+
+    /* ── FOOTER ── */
+    .footer-bg { background: #060e18; }
+
+    /* ── MODAL ── */
+    .modal-content { border-radius: 20px; border: none; overflow: hidden; }
+    .modal-header { background: linear-gradient(135deg, #0d1b2a, #1a3a5c); color:#fff; border:none; }
+
+    /* ── SPINNER OVERLAY ── */
+    .spinner-overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,.6);
+      display:flex; align-items:center; justify-content:center;
+      z-index:9999; display:none;
+    }
+
+    /* PULSE BADGE */
+    .pulse-badge::after {
+      content:''; position:absolute; inset:-2px;
+      border-radius:inherit; border:2px solid currentColor;
+      animation:pulseBadge 2s ease infinite;
+    }
+    @keyframes pulseBadge {
+      0%{transform:scale(1);opacity:.8}
+      70%{transform:scale(1.15);opacity:0}
+      100%{transform:scale(1);opacity:0}
+    }
+
+    /* WHATSAPP FAB */
+    .fab-wsp {
+      position:fixed; bottom:28px; right:28px;
+      width:60px; height:60px; border-radius:50%;
+      background:#25d366; color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-size:28px; box-shadow:0 4px 20px rgba(37,211,102,.5);
+      z-index:1000; text-decoration:none;
+      animation:fabBounce 2s ease-in-out infinite;
+      transition:transform .2s;
+    }
+    .fab-wsp:hover { transform:scale(1.1); color:#fff; }
+    @keyframes fabBounce {
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-6px);}
+    }
+
+    /* TIMELINE steps */
+    .step-circle {
+      width:48px; height:48px; border-radius:50%;
+      background:linear-gradient(135deg, var(--gold), var(--gold-light));
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; color:#0d1b2a; font-size:1.1rem;
+      flex-shrink:0;
+    }
+
+    /* COUNTER ANIMATION */
+    .counter { display:inline-block; }
+
+    /* SEARCH BAR */
+    .search-bar {
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.2);
+      border-radius:50px;
+    }
+    .search-bar .form-control {
+      background:transparent; border:none; color:#fff;
+    }
+    .search-bar .form-control::placeholder { color:rgba(255,255,255,.6); }
+    .search-bar .form-control:focus { box-shadow:none; color:#fff; }
+    .search-bar .btn { border-radius:50px; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     SPINNER OVERLAY
+════════════════════════════════════ -->
+<div class="spinner-overlay" id="spinnerOverlay">
+  <div class="text-center text-white">
+    <div class="spinner-border text-warning mb-3" style="width:3.5rem;height:3.5rem;"></div>
+    <div class="fw-600">Verificando disponibilidad...</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     NAVBAR
+════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3 transition-all" id="mainNav"
+     style="background:transparent;">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <i class="bi bi-building-fill text-warning"></i>
+      Alto<span class="text-warning">Hogar</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#propiedades">Propiedades</a></li>
+        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" href="#proceso">Proceso</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        <li class="nav-item ms-2">
+          <a class="btn btn-warning btn-sm fw-700 px-3" href="#contacto">
+            <i class="bi bi-calendar-check me-1"></i>Agendar Cita
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════ -->
+<section class="hero-section d-flex align-items-center" id="inicio">
+  <div class="floating-shape shape-1"></div>
+  <div class="floating-shape shape-2"></div>
+  <div class="floating-shape shape-3"></div>
+
+  <div class="container py-5 position-relative" style="z-index:2;">
+    <div class="row align-items-center min-vh-100 py-5">
+      <div class="col-lg-7 text-white">
+
+        <div class="animate__animated animate__fadeInDown animate__delay-1s">
+          <span class="badge hero-badge rounded-pill px-3 py-2 mb-4 d-inline-flex align-items-center gap-2">
+            <i class="bi bi-geo-alt-fill"></i>
+            El Alto, Bolivia — Propiedades Premium
+          </span>
+        </div>
+
+        <h1 class="hero-title text-white animate__animated animate__fadeInLeft animate__delay-1s mb-4">
+          Tu hogar ideal<br>
+          en <span class="text-gold">El Alto</span><br>
+          <span style="font-size:.6em;font-weight:400;opacity:.8">te espera aquí</span>
+        </h1>
+
+        <p class="lead text-white-50 mb-5 animate__animated animate__fadeInLeft animate__delay-2s"
+           style="max-width:500px;">
+          Casas, terrenos y cholets de primera calidad. Vendemos y alquilamos con total transparencia,
+          documentación al día y atención personalizada.
+        </p>
+
+        <!-- SEARCH BAR -->
+        <div class="search-bar d-flex align-items-center p-2 mb-5
+                    animate__animated animate__fadeInUp animate__delay-2s"
+             style="max-width:520px;">
+          <i class="bi bi-search text-white-50 ms-2 me-2"></i>
+          <input class="form-control form-control-sm" placeholder="Busca por zona, tipo o precio...">
+          <a class="btn btn-warning btn-sm fw-700 ms-2 px-3" href="#propiedades">
+            Buscar <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- CTA BUTTONS -->
+        <div class="d-flex flex-wrap gap-3 animate__animated animate__fadeInUp animate__delay-3s">
+          <a href="#propiedades" class="btn btn-warning btn-lg fw-700 px-4 rounded-pill">
+            <i class="bi bi-houses-fill me-2"></i>Ver Propiedades
+          </a>
+          <a href="#contacto" class="btn btn-outline-light btn-lg px-4 rounded-pill">
+            <i class="bi bi-calendar2-check me-2"></i>Agendar Cita
+          </a>
+        </div>
+
+      </div>
+
+      <!-- STATS CARDS -->
+      <div class="col-lg-5 mt-5 mt-lg-0 animate__animated animate__fadeInRight animate__delay-2s">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="stat-card rounded-3 p-4 text-white text-center">
+              <div class="stat-num counter" data-target="50">0</div>
+              <div class="small text-white-50 mt-1">Propiedades</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card rounded-3 p-4 text-white text-center">
+              <div class="stat-num counter" data-target="120">0</div>
+              <div class="small text-white-50 mt-1">Clientes felices</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card rounded-3 p-4 text-white text-center">
+              <div class="stat-num">5<span class="fs-4">★</span></div>
+              <div class="small text-white-50 mt-1">Valoración</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card rounded-3 p-4 text-white text-center">
+              <div class="stat-num counter" data-target="8">0</div>
+              <div class="small text-white-50 mt-1">Años experiencia</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badge disponibilidad -->
+        <div class="mt-3 text-center">
+          <span class="badge bg-success rounded-pill px-3 py-2 position-relative pulse-badge">
+            <i class="bi bi-circle-fill me-1" style="font-size:8px;"></i>
+            Atención disponible — Lun a Sáb 8:00–19:00
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="position-absolute bottom-0 start-50 translate-middle-x pb-4 text-white-50 text-center"
+       style="z-index:2;">
+    <div class="small mb-1">Desliza hacia abajo</div>
+    <i class="bi bi-chevron-double-down fs-5 animate__animated animate__bounce animate__infinite"></i>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     PROPIEDADES
+════════════════════════════════════ -->
+<section id="propiedades" class="py-6 bg-light" style="padding-top:80px;padding-bottom:80px;">
+  <div class="container">
+
+    <!-- Título sección -->
+    <div class="text-center mb-5 reveal">
+      <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3">
+        <i class="bi bi-houses me-1"></i>Propiedades Disponibles
+      </span>
+      <h2 class="display-5 fw-800">Encuentra tu <span class="text-warning">propiedad ideal</span></h2>
+      <div class="section-divider mx-auto mt-3"></div>
+    </div>
+
+    <!-- FILTROS (Bootstrap nav pills) -->
+    <div class="d-flex justify-content-center mb-5 reveal">
+      <ul class="nav nav-pills gap-2" id="filterTabs">
+        <li class="nav-item">
+          <button class="nav-link active rounded-pill px-4" data-filter="all">
+            <i class="bi bi-grid-3x3-gap me-1"></i>Todos
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-4" data-filter="venta">
+            <i class="bi bi-tag me-1"></i>En Venta
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-4" data-filter="alquiler">
+            <i class="bi bi-key me-1"></i>En Alquiler
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-4" data-filter="terreno">
+            <i class="bi bi-map me-1"></i>Terrenos
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- GRID DE PROPIEDADES -->
+    <div class="row g-4" id="propertyGrid">
+
+      <!-- ── PROPIEDAD 1 ── -->
+      <div class="col-lg-4 col-md-6 property-item reveal" data-categoria="venta">
+        <div class="property-card card h-100 tilt-card" data-prop="1">
+          <div class="card-img-wrapper position-relative">
+            <!-- Carousel de imágenes -->
+            <div id="carousel1" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="pub1_1.jpg" class="card-img-top" alt="Casa Alto Lima">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub1_2.jpg" class="card-img-top" alt="Casa Alto Lima">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub1_3.jpg" class="card-img-top" alt="Casa Alto Lima">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub1_4.jpg" class="card-img-top" alt="Casa Alto Lima">
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carousel1" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carousel1" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+            <span class="badge-tipo badge bg-danger">En Venta</span>
+            <span class="badge-precio">Bs. 693.000</span>
+          </div>
+
+          <div class="card-body">
+            <h5 class="card-title fw-700 mb-1">Casa en Venta — Alto Lima</h5>
+            <p class="text-muted small mb-3">
+              <i class="bi bi-geo-alt-fill text-warning me-1"></i>
+              Calle Radio Cóndor, media cuadra Av. Santa Veracruz
+            </p>
+
+            <!-- Features -->
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="feature-pill"><i class="bi bi-rulers text-primary"></i>300 m²</span>
+              <span class="feature-pill"><i class="bi bi-house text-primary"></i>80 m² const.</span>
+              <span class="feature-pill"><i class="bi bi-door-open text-primary"></i>3 hab.</span>
+              <span class="feature-pill"><i class="bi bi-car-front text-primary"></i>Garaje x4</span>
+            </div>
+
+            <p class="card-text small text-muted">
+              2 tiendas + trastienda. Todos los servicios. Transporte a la puerta.
+              <strong class="text-success">¡Negociable!</strong>
+            </p>
+          </div>
+
+          <div class="card-footer bg-white border-top-0 pb-3">
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm flex-fill rounded-pill"
+                      onclick="abrirDetalle(1)" data-bs-toggle="modal" data-bs-target="#modalDetalle">
+                <i class="bi bi-eye me-1"></i>Ver detalle
+              </button>
+              <button class="btn btn-warning btn-sm flex-fill rounded-pill fw-700"
+                      onclick="abrirCita('Casa Alto Lima — Calle Radio Cóndor')"
+                      data-bs-toggle="modal" data-bs-target="#modalCita">
+                <i class="bi bi-calendar-check me-1"></i>Agendar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROPIEDAD 2 ── -->
+      <div class="col-lg-4 col-md-6 property-item reveal" data-categoria="terreno">
+        <div class="property-card card h-100 tilt-card" data-prop="2">
+          <div class="card-img-wrapper position-relative">
+            <div id="carousel2" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="pub2_1.jpg" class="card-img-top" alt="Terreno Villa Concepción">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub2_2.jpg" class="card-img-top" alt="Terreno Villa Concepción">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub2_3.jpg" class="card-img-top" alt="Terreno Villa Concepción">
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carousel2" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carousel2" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+            <span class="badge-tipo badge bg-success">Terreno</span>
+            <span class="badge-precio">$us 230.000</span>
+          </div>
+
+          <div class="card-body">
+            <h5 class="card-title fw-700 mb-1">Terreno — Villa Concepción</h5>
+            <p class="text-muted small mb-3">
+              <i class="bi bi-geo-alt-fill text-warning me-1"></i>
+              Colindante a Nuevos Horizontes II, El Alto
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="feature-pill"><i class="bi bi-rulers text-success"></i>600 m²</span>
+              <span class="feature-pill"><i class="bi bi-arrows-expand text-success"></i>Frontis 20m</span>
+              <span class="feature-pill"><i class="bi bi-file-earmark-check text-success"></i>Docs al día</span>
+            </div>
+
+            <p class="card-text small text-muted">
+              A 2 cuadras Av. Álamos. Ideal vivienda, galpones o proyecto inmobiliario.
+              <strong class="text-success">¡Precio ofertable!</strong>
+            </p>
+          </div>
+
+          <div class="card-footer bg-white border-top-0 pb-3">
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm flex-fill rounded-pill"
+                      onclick="abrirDetalle(2)" data-bs-toggle="modal" data-bs-target="#modalDetalle">
+                <i class="bi bi-eye me-1"></i>Ver detalle
+              </button>
+              <button class="btn btn-warning btn-sm flex-fill rounded-pill fw-700"
+                      onclick="abrirCita('Terreno Villa Concepción — 600m²')"
+                      data-bs-toggle="modal" data-bs-target="#modalCita">
+                <i class="bi bi-calendar-check me-1"></i>Agendar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROPIEDAD 3 ── -->
+      <div class="col-lg-4 col-md-6 property-item reveal" data-categoria="venta">
+        <div class="property-card card h-100 tilt-card" data-prop="3">
+          <div class="card-img-wrapper position-relative">
+            <div id="carousel3" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="pub3_1.jpg" class="card-img-top" alt="Cholet Alto Lima">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub3_2.jpg" class="card-img-top" alt="Cholet Interior">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub3_3.jpg" class="card-img-top" alt="Cholet Salón">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub3_4.jpg" class="card-img-top" alt="Cholet Pasillo">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub3_5.jpg" class="card-img-top" alt="Cholet Detalle">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub3_6.jpg" class="card-img-top" alt="Cholet Vista">
+                </div>
+                <div class="carousel-item">
+                  <img src="pub3_7.jpg" class="card-img-top" alt="Cholet Terraza">
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carousel3" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carousel3" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+            <span class="badge-tipo badge" style="background:#7c3aed;">Cholet Premium</span>
+            <span class="badge-precio">Consultar</span>
+          </div>
+
+          <div class="card-body">
+            <h5 class="card-title fw-700 mb-1">Cholet de Lujo — Alto Lima</h5>
+            <p class="text-muted small mb-3">
+              <i class="bi bi-geo-alt-fill text-warning me-1"></i>
+              Cerca teleférico azul, parada UPEA
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="feature-pill"><i class="bi bi-rulers" style="color:#7c3aed;"></i>300 m² terreno</span>
+              <span class="feature-pill"><i class="bi bi-building" style="color:#7c3aed;"></i>2.000 m² const.</span>
+              <span class="feature-pill"><i class="bi bi-stars" style="color:#7c3aed;"></i>Fredy Mamani</span>
+            </div>
+
+            <p class="card-text small text-muted">
+              Diseño exclusivo cholet. Arquitectura de lujo con detalles artísticos únicos.
+              <strong style="color:#7c3aed;">¡Exclusivo!</strong>
+            </p>
+          </div>
+
+          <div class="card-footer bg-white border-top-0 pb-3">
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm flex-fill rounded-pill"
+                      onclick="abrirDetalle(3)" data-bs-toggle="modal" data-bs-target="#modalDetalle">
+                <i class="bi bi-eye me-1"></i>Ver detalle
+              </button>
+              <button class="btn btn-warning btn-sm flex-fill rounded-pill fw-700"
+                      onclick="abrirCita('Cholet de Lujo — Alto Lima / Fredy Mamani')"
+                      data-bs-toggle="modal" data-bs-target="#modalCita">
+                <i class="bi bi-calendar-check me-1"></i>Agendar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     SERVICIOS
+════════════════════════════════════ -->
+<section id="servicios" style="padding:80px 0; background:#0d1b2a;">
+  <div class="container">
+    <div class="text-center text-white mb-5 reveal">
+      <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3">
+        <i class="bi bi-star-fill me-1"></i>Nuestros Servicios
+      </span>
+      <h2 class="display-5 fw-800">Todo lo que <span class="text-warning">necesitas</span></h2>
+      <div class="section-divider mx-auto mt-3"></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-3 col-6 reveal">
+        <div class="stat-card rounded-3 p-4 text-white text-center h-100">
+          <div class="display-4 text-warning mb-3"><i class="bi bi-house-heart-fill"></i></div>
+          <h6 class="fw-700">Venta</h6>
+          <p class="small text-white-50">Casas, terrenos y cholets con documentación al día.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 reveal">
+        <div class="stat-card rounded-3 p-4 text-white text-center h-100">
+          <div class="display-4 text-warning mb-3"><i class="bi bi-key-fill"></i></div>
+          <h6 class="fw-700">Alquiler</h6>
+          <p class="small text-white-50">Departamentos y ambientes con contratos seguros.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 reveal">
+        <div class="stat-card rounded-3 p-4 text-white text-center h-100">
+          <div class="display-4 text-warning mb-3"><i class="bi bi-clipboard2-check-fill"></i></div>
+          <h6 class="fw-700">Asesoría Legal</h6>
+          <p class="small text-white-50">Te acompañamos en trámites y papelería.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 reveal">
+        <div class="stat-card rounded-3 p-4 text-white text-center h-100">
+          <div class="display-4 text-warning mb-3"><i class="bi bi-camera-video-fill"></i></div>
+          <h6 class="fw-700">Visitas Virtuales</h6>
+          <p class="small text-white-50">Tours por video llamada desde donde estés.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     PROCESO (TIMELINE)
+════════════════════════════════════ -->
+<section id="proceso" style="padding:80px 0;">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3">
+        <i class="bi bi-list-ol me-1"></i>Proceso Simple
+      </span>
+      <h2 class="display-5 fw-800">Así de <span class="text-warning">fácil</span> funciona</h2>
+      <div class="section-divider mx-auto mt-3"></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-3 reveal">
+        <div class="d-flex flex-column align-items-center text-center gap-3">
+          <div class="step-circle">1</div>
+          <h6 class="fw-700">Elige tu propiedad</h6>
+          <p class="small text-muted">Explora nuestro catálogo y selecciona la que más te gusta.</p>
+        </div>
+      </div>
+      <div class="col-md-3 reveal">
+        <div class="d-flex flex-column align-items-center text-center gap-3">
+          <div class="step-circle">2</div>
+          <h6 class="fw-700">Agenda una cita</h6>
+          <p class="small text-muted">Elige fecha y hora para visitar la propiedad.</p>
+        </div>
+      </div>
+      <div class="col-md-3 reveal">
+        <div class="d-flex flex-column align-items-center text-center gap-3">
+          <div class="step-circle">3</div>
+          <h6 class="fw-700">Visita y evalúa</h6>
+          <p class="small text-muted">Te acompañamos en la visita y resolvemos tus dudas.</p>
+        </div>
+      </div>
+      <div class="col-md-3 reveal">
+        <div class="d-flex flex-column align-items-center text-center gap-3">
+          <div class="step-circle">4</div>
+          <h6 class="fw-700">Cierra el trato</h6>
+          <p class="small text-muted">Trámites rápidos y seguros. ¡Tu propiedad te espera!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     CONTACTO + AGENDAR CITA
+════════════════════════════════════ -->
+<section id="contacto" style="padding:80px 0; background:#f8f9fa;">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3">
+        <i class="bi bi-envelope-fill me-1"></i>Contáctanos
+      </span>
+      <h2 class="display-5 fw-800">¿Te interesa alguna <span class="text-warning">propiedad</span>?</h2>
+      <div class="section-divider mx-auto mt-3"></div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+
+      <!-- FORMULARIO -->
+      <div class="col-lg-7 reveal">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h5 class="fw-700 mb-4">
+            <i class="bi bi-send-fill text-warning me-2"></i>Enviar consulta
+          </h5>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input class="form-control" id="cNombre" type="text" placeholder="Nombre">
+                <label><i class="bi bi-person me-1"></i>Nombre completo *</label>
+              </div>
+              <div class="text-danger small d-none" id="err-cNombre">Campo requerido</div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input class="form-control" id="cCorreo" type="email" placeholder="Correo">
+                <label><i class="bi bi-envelope me-1"></i>Correo electrónico *</label>
+              </div>
+              <div class="text-danger small d-none" id="err-cCorreo">Correo inválido</div>
+            </div>
+            <div class="col-md-5">
+              <div class="form-floating">
+                <select class="form-select" id="cPais">
+                  <option value="+591" selected>🇧🇴 +591</option>
+                  <option value="+54">🇦🇷 +54</option>
+                  <option value="+51">🇵🇪 +51</option>
+                  <option value="+56">🇨🇱 +56</option>
+                  <option value="+57">🇨🇴 +57</option>
+                  <option value="+1">🇺🇸 +1</option>
+                </select>
+                <label>País</label>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div class="form-floating">
+                <input class="form-control" id="cWsp" type="tel" placeholder="WhatsApp">
+                <label><i class="bi bi-whatsapp me-1"></i>WhatsApp *</label>
+              </div>
+              <div class="text-danger small d-none" id="err-cWsp">Número requerido</div>
+            </div>
+            <div class="col-12">
+              <div class="form-floating">
+                <select class="form-select" id="cPropiedad">
+                  <option value="">— Selecciona una propiedad —</option>
+                  <option value="Casa Alto Lima — Calle Radio Cóndor">Casa Alto Lima — Calle Radio Cóndor</option>
+                  <option value="Terreno Villa Concepción — 600m²">Terreno Villa Concepción — 600m²</option>
+                  <option value="Cholet de Lujo — Alto Lima / Fredy Mamani">Cholet de Lujo — Alto Lima / Fredy Mamani</option>
+                  <option value="Consulta general">Consulta general</option>
+                </select>
+                <label><i class="bi bi-house me-1"></i>Propiedad de interés *</label>
+              </div>
+            </div>
+
+            <!-- AGENDAR CITA -->
+            <div class="col-12">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="switchCita" onchange="toggleCita()">
+                <label class="form-check-label fw-600" for="switchCita">
+                  <i class="bi bi-calendar-check text-warning me-1"></i>
+                  Quiero agendar una cita de visita
+                </label>
+              </div>
+            </div>
+
+            <!-- CAMPOS DE CITA (ocultos por defecto) -->
+            <div class="col-12 d-none" id="citaFields">
+              <div class="card border-warning border-2 rounded-3 p-3 bg-warning bg-opacity-10">
+                <div class="fw-600 mb-3 text-warning">
+                  <i class="bi bi-calendar-event me-1"></i>Datos de la cita
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label small fw-600">Fecha *</label>
+                    <input type="date" class="form-control" id="cFecha"
+                           min="" onchange="verificarDisponibilidad()">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-600">Hora *</label>
+                    <select class="form-select" id="cHora" onchange="verificarDisponibilidad()">
+                      <option value="">— Seleccionar —</option>
+                      <option value="08:00">08:00 AM</option>
+                      <option value="09:00">09:00 AM</option>
+                      <option value="10:00">10:00 AM</option>
+                      <option value="11:00">11:00 AM</option>
+                      <option value="14:00">02:00 PM</option>
+                      <option value="15:00">03:00 PM</option>
+                      <option value="16:00">04:00 PM</option>
+                      <option value="17:00">05:00 PM</option>
+                      <option value="18:00">06:00 PM</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-600">Modalidad *</label>
+                    <select class="form-select" id="cModalidad">
+                      <option value="Presencial">🏠 Presencial</option>
+                      <option value="Virtual">💻 Virtual</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- ESTADO DE DISPONIBILIDAD -->
+                <div class="mt-3" id="availStatus"></div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="form-floating">
+                <textarea class="form-control" id="cMensaje" placeholder="Mensaje"
+                          style="height:110px;"></textarea>
+                <label><i class="bi bi-chat-text me-1"></i>Mensaje o consulta (opcional)</label>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <button class="btn btn-gold btn-lg w-100 rounded-pill fw-700" id="btnEnviar"
+                      onclick="enviarContacto()">
+                <i class="bi bi-send-fill me-2"></i>Enviar Consulta
+              </button>
+            </div>
+
+            <!-- Éxito -->
+            <div class="col-12 d-none" id="exito-contacto">
+              <div class="alert alert-success rounded-3 d-flex align-items-center gap-3">
+                <i class="bi bi-check-circle-fill fs-4"></i>
+                <div>
+                  <strong>¡Consulta enviada!</strong><br>
+                  <small>Te contactaremos por Gmail y WhatsApp en breve.</small>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO DE CONTACTO -->
+      <div class="col-lg-5 reveal">
+        <div class="card border-0 rounded-4 overflow-hidden">
+          <div class="card-body p-0">
+            <div style="background:linear-gradient(135deg,#0d1b2a,#1a3a5c); padding:32px; color:white;">
+              <h5 class="fw-700 mb-4">
+                <i class="bi bi-info-circle-fill text-warning me-2"></i>Información de contacto
+              </h5>
+              <div class="d-flex flex-column gap-4">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center"
+                       style="width:44px;height:44px;flex-shrink:0;">
+                    <i class="bi bi-whatsapp text-dark fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="small text-white-50">WhatsApp</div>
+                    <div class="fw-600">+591 70140070</div>
+                    <div class="fw-600">+591 77797051</div>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center"
+                       style="width:44px;height:44px;flex-shrink:0;">
+                    <i class="bi bi-clock-fill text-dark fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="small text-white-50">Horario de atención</div>
+                    <div class="fw-600">Lun – Sáb: 8:00 – 19:00</div>
+                    <div class="small text-white-50">Domingo: previa cita</div>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center"
+                       style="width:44px;height:44px;flex-shrink:0;">
+                    <i class="bi bi-geo-alt-fill text-dark fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="small text-white-50">Zona</div>
+                    <div class="fw-600">El Alto, Bolivia</div>
+                    <div class="small text-white-50">Alto Lima, Villa Concepción</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Mapa placeholder -->
+            <div style="background:#1a3a5c; padding:20px; text-align:center; color:rgba(255,255,255,0.5);">
+              <i class="bi bi-map display-4 mb-2 d-block"></i>
+              <small>El Alto, La Paz — Bolivia</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges de confianza -->
+        <div class="mt-4 d-flex flex-wrap gap-2 justify-content-center">
+          <span class="badge bg-success rounded-pill px-3 py-2">
+            <i class="bi bi-shield-check me-1"></i>Documentación al día
+          </span>
+          <span class="badge bg-primary rounded-pill px-3 py-2">
+            <i class="bi bi-award me-1"></i>RE/MAX Professional
+          </span>
+          <span class="badge bg-warning text-dark rounded-pill px-3 py-2">
+            <i class="bi bi-star-fill me-1"></i>8 años de experiencia
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer class="footer-bg text-white py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="bi bi-building-fill text-warning fs-4"></i>
+          <span class="fw-800 fs-5">Alto<span class="text-warning">Hogar</span></span>
+        </div>
+        <p class="text-white-50 small">
+          Tu inmobiliaria de confianza en El Alto, Bolivia. Ventas, alquileres y asesoría
+          con transparencia y profesionalismo.
+        </p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-700 text-warning mb-3">Propiedades</h6>
+        <ul class="list-unstyled text-white-50 small">
+          <li class="mb-1"><i class="bi bi-dot"></i>Casas en venta</li>
+          <li class="mb-1"><i class="bi bi-dot"></i>Terrenos</li>
+          <li class="mb-1"><i class="bi bi-dot"></i>Cholets premium</li>
+          <li class="mb-1"><i class="bi bi-dot"></i>Departamentos</li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-700 text-warning mb-3">Contacto</h6>
+        <ul class="list-unstyled text-white-50 small">
+          <li class="mb-2"><i class="bi bi-whatsapp me-2 text-success"></i>+591 70140070</li>
+          <li class="mb-2"><i class="bi bi-whatsapp me-2 text-success"></i>+591 77797051</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2 text-warning"></i>El Alto, Bolivia</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4">
+    <div class="text-center text-white-50 small">
+      © 2025 AltoHogar — Todos los derechos reservados
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════
+     MODAL DETALLE PROPIEDAD
+════════════════════════════════════ -->
+<div class="modal fade" id="modalDetalle" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-700" id="modalDetalleTitle">
+          <i class="bi bi-house-fill me-2"></i>Detalle de la propiedad
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0" id="modalDetalleBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-warning fw-700 rounded-pill"
+                data-bs-dismiss="modal"
+                id="btnModalCita"
+                data-bs-toggle="modal"
+                data-bs-target="#modalCita">
+          <i class="bi bi-calendar-check me-1"></i>Agendar Cita
+        </button>
+        <button type="button" class="btn btn-outline-secondary rounded-pill"
+                data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     MODAL AGENDAR CITA (desde tarjeta)
+════════════════════════════════════ -->
+<div class="modal fade" id="modalCita" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-700">
+          <i class="bi bi-calendar-check me-2"></i>Agendar Cita
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="alert alert-warning d-flex align-items-center gap-2 mb-4 rounded-3" id="citaPropAlert">
+          <i class="bi bi-house-fill"></i>
+          <span id="citaPropNombre">—</span>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-600">Nombre *</label>
+            <input class="form-control" id="mcNombre" type="text" placeholder="Tu nombre completo">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-600">Correo *</label>
+            <input class="form-control" id="mcCorreo" type="email" placeholder="tu@correo.com">
+          </div>
+          <div class="col-5">
+            <label class="form-label fw-600">País</label>
+            <select class="form-select" id="mcPais">
+              <option value="+591" selected>🇧🇴 +591</option>
+              <option value="+54">🇦🇷 +54</option>
+              <option value="+51">🇵🇪 +51</option>
+            </select>
+          </div>
+          <div class="col-7">
+            <label class="form-label fw-600">WhatsApp *</label>
+            <input class="form-control" id="mcWsp" type="tel" placeholder="Ej: 69938519">
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-600">Fecha *</label>
+            <input type="date" class="form-control" id="mcFecha" onchange="checkModalAvail()">
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-600">Hora *</label>
+            <select class="form-select" id="mcHora" onchange="checkModalAvail()">
+              <option value="">— Hora —</option>
+              <option value="08:00">08:00 AM</option>
+              <option value="09:00">09:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="14:00">02:00 PM</option>
+              <option value="15:00">03:00 PM</option>
+              <option value="16:00">04:00 PM</option>
+              <option value="17:00">05:00 PM</option>
+              <option value="18:00">06:00 PM</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-600">Modalidad</label>
+            <select class="form-select" id="mcModalidad">
+              <option value="Presencial">🏠 Presencial</option>
+              <option value="Virtual">💻 Virtual</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-3" id="mcAvailStatus"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-gold fw-700 rounded-pill w-100" id="btnConfirmarCita"
+                onclick="confirmarCitaModal()">
+          <i class="bi bi-calendar-check me-1"></i>Confirmar Cita
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/59170140070" target="_blank" class="fab-wsp" title="WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+
+<!-- ════════════════════════════════════
+     BOOTSTRAP JS
+════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ─── CONFIGURACIÓN ────────────────────────────────────────────────────
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw9gNQJcejc2PtYeNgYXYwih1y7ef67d7McAApx9LzhKpR8eUsHEp8l8sYbTYvUBfs/exec';
+const ADMIN_WSP       = '59170140070';
+
+// ─── NAVBAR SCROLL ────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('navbar-scrolled', window.scrollY > 60);
+});
+
+// ─── SCROLL REVEAL ────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 100);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ─── COUNTER ANIMATION ────────────────────────────────────────────────
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      let cur = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        el.textContent = cur + '+';
+        if (cur >= target) clearInterval(timer);
+      }, 30);
+      counterObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+// ─── FILTRO DE PROPIEDADES ────────────────────────────────────────────
+document.querySelectorAll('#filterTabs button').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('#filterTabs button').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    document.querySelectorAll('.property-item').forEach(item => {
+      const cat = item.dataset.categoria;
+      const show = filter === 'all' || cat === filter;
+      item.style.display = show ? '' : 'none';
+      if (show) {
+        item.classList.remove('visible');
+        setTimeout(() => item.classList.add('visible'), 100);
+      }
+    });
+  });
+});
+
+// ─── SET MIN DATE ─────────────────────────────────────────────────────
+const today = new Date().toISOString().split('T')[0];
+['cFecha','mcFecha'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.min = today;
+});
+
+// ─── TOGGLE CITA ─────────────────────────────────────────────────────
+function toggleCita() {
+  const f = document.getElementById('citaFields');
+  f.classList.toggle('d-none', !document.getElementById('switchCita').checked);
+}
+
+// ─── VERIFICAR DISPONIBILIDAD (Formulario principal) ──────────────────
+async function verificarDisponibilidad() {
+  const fecha = document.getElementById('cFecha').value;
+  const hora  = document.getElementById('cHora').value;
+  const box   = document.getElementById('availStatus');
+  if (!fecha || !hora) return;
+  box.innerHTML = '<div class="avail-check"><i class="bi bi-clock-history me-2"></i>Verificando disponibilidad...</div>';
+  await checkAvailability(fecha, hora, box);
+}
+
+// ─── VERIFICAR DISPONIBILIDAD (Modal) ────────────────────────────────
+async function checkModalAvail() {
+  const fecha = document.getElementById('mcFecha').value;
+  const hora  = document.getElementById('mcHora').value;
+  const box   = document.getElementById('mcAvailStatus');
+  if (!fecha || !hora) return;
+  box.innerHTML = '<div class="avail-check"><i class="bi bi-clock-history me-2"></i>Verificando disponibilidad...</div>';
+  await checkAvailability(fecha, hora, box);
+}
+
+// ─── FUNCIÓN CENTRAL DE DISPONIBILIDAD ───────────────────────────────
+async function checkAvailability(fecha, hora, box) {
+  try {
+    const url = APPS_SCRIPT_URL + '?action=checkAvail&fecha=' + fecha + '&hora=' + hora;
+    const res = await fetch(url, { method:'GET', mode:'cors' });
+    const data = await res.json();
+    if (data.disponible) {
+      box.innerHTML = '<div class="avail-ok"><i class="bi bi-check-circle-fill me-2"></i><strong>¡Disponible!</strong> El horario está libre. Puedes confirmar tu cita.</div>';
+      return true;
+    } else {
+      box.innerHTML = '<div class="avail-busy"><i class="bi bi-x-circle-fill me-2"></i><strong>No disponible.</strong> Ya tenemos una cita en ese horario. Por favor elige otro.</div>';
+      return false;
+    }
+  } catch(e) {
+    // Si falla la verificación (URL no configurada), permite continuar
+    box.innerHTML = '<div class="avail-check"><i class="bi bi-info-circle me-2"></i>No se pudo verificar disponibilidad. Se intentará al enviar.</div>';
+    return true;
+  }
+}
+
+// ─── MODAL DETALLE ────────────────────────────────────────────────────
+const propDetails = {
+  1: {
+    title: 'Casa en Venta — Alto Lima',
+    prop:  'Casa Alto Lima — Calle Radio Cóndor',
+    html: `
+      <div id="dCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          ${['pub1_1','pub1_2','pub1_3','pub1_4'].map((img,i)=>`
+            <div class="carousel-item ${i===0?'active':''}">
+              <img src="${img}.jpg" class="d-block w-100" style="height:360px;object-fit:cover;">
+            </div>`).join('')}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#dCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#dCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+      </div>
+      <div class="p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <span class="badge bg-danger mb-2">En Venta</span>
+            <h4 class="fw-800">Casa en Venta — Alto Lima</h4>
+            <p class="text-muted"><i class="bi bi-geo-alt-fill text-warning"></i> Calle Radio Cóndor, media cuadra Av. Santa Veracruz</p>
+          </div>
+          <div class="text-end"><div class="h3 fw-800 text-warning">Bs. 693.000</div><div class="small text-success fw-600">¡Negociable!</div></div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-rulers fs-4 text-primary"></i><div class="fw-700 mt-1">300 m²</div><div class="small text-muted">Superficie</div></div></div>
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-house fs-4 text-primary"></i><div class="fw-700 mt-1">80 m²</div><div class="small text-muted">Construcción</div></div></div>
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-door-open fs-4 text-primary"></i><div class="fw-700 mt-1">3</div><div class="small text-muted">Habitaciones</div></div></div>
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-car-front fs-4 text-primary"></i><div class="fw-700 mt-1">4</div><div class="small text-muted">Garajes</div></div></div>
+        </div>
+        <h6 class="fw-700 mb-2">Descripción</h6>
+        <p class="text-muted">Ubicada en zona estratégica a media cuadra de la Av. Santa Veracruz. Cuenta con 2 tiendas + trastienda, garaje para 4 vehículos, baño y todos los servicios básicos. Transporte público a la puerta, cercanía a colegios y centros médicos. <strong>Entrega inmediata.</strong></p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <span class="badge bg-success"><i class="bi bi-lightning-fill me-1"></i>Electricidad</span>
+          <span class="badge bg-primary"><i class="bi bi-droplet-fill me-1"></i>Agua</span>
+          <span class="badge bg-danger"><i class="bi bi-fire me-1"></i>Gas instalado</span>
+          <span class="badge bg-warning text-dark"><i class="bi bi-telephone me-1"></i>Tel: 7755777</span>
+        </div>
+      </div>`
+  },
+  2: {
+    title: 'Terreno — Villa Concepción',
+    prop:  'Terreno Villa Concepción — 600m²',
+    html: `
+      <div id="dCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          ${['pub2_1','pub2_2','pub2_3'].map((img,i)=>`
+            <div class="carousel-item ${i===0?'active':''}">
+              <img src="${img}.jpg" class="d-block w-100" style="height:360px;object-fit:cover;">
+            </div>`).join('')}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#dCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#dCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+      </div>
+      <div class="p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <span class="badge bg-success mb-2">Terreno</span>
+            <h4 class="fw-800">Terreno — Villa Concepción</h4>
+            <p class="text-muted"><i class="bi bi-geo-alt-fill text-warning"></i> Colindante Nuevos Horizontes II, El Alto</p>
+          </div>
+          <div class="text-end"><div class="h3 fw-800 text-warning">$us 230.000</div><div class="small text-muted">T/C Bs. 7</div></div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-rulers fs-4 text-success"></i><div class="fw-700 mt-1">600 m²</div><div class="small text-muted">Superficie</div></div></div>
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-arrows-expand fs-4 text-success"></i><div class="fw-700 mt-1">20 m</div><div class="small text-muted">Frontis</div></div></div>
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-road fs-4 text-success"></i><div class="fw-700 mt-1">10 m</div><div class="small text-muted">Ancho vía</div></div></div>
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-file-earmark-check fs-4 text-success"></i><div class="fw-700 mt-1">Al día</div><div class="small text-muted">Documentos</div></div></div>
+        </div>
+        <h6 class="fw-700 mb-2">Descripción</h6>
+        <p class="text-muted">A 2 cuadras de la Av. Álamos. Gran oportunidad de inversión en zona de crecimiento y alta proyección. Ideal para construir vivienda, depósitos, galpones o proyecto inmobiliario. Acceso a transporte público.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Zona en desarrollo</span>
+          <span class="badge bg-primary"><i class="bi bi-bus-front me-1"></i>Transporte público</span>
+          <span class="badge bg-warning text-dark"><i class="bi bi-telephone me-1"></i>77797051</span>
+        </div>
+      </div>`
+  },
+  3: {
+    title: 'Cholet de Lujo — Alto Lima',
+    prop:  'Cholet de Lujo — Alto Lima / Fredy Mamani',
+    html: `
+      <div id="dCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          ${['pub3_1','pub3_2','pub3_3','pub3_4','pub3_5','pub3_6','pub3_7'].map((img,i)=>`
+            <div class="carousel-item ${i===0?'active':''}">
+              <img src="${img}.jpg" class="d-block w-100" style="height:360px;object-fit:cover;">
+            </div>`).join('')}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#dCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#dCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+      </div>
+      <div class="p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <span class="badge mb-2" style="background:#7c3aed;">Cholet Premium</span>
+            <h4 class="fw-800">Cholet de Lujo — Alto Lima</h4>
+            <p class="text-muted"><i class="bi bi-geo-alt-fill text-warning"></i> Cerca teleférico azul, parada UPEA</p>
+          </div>
+          <div class="text-end"><div class="h4 fw-800" style="color:#7c3aed;">Precio a consultar</div><div class="small text-muted">Contactar: 70140070</div></div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-rulers fs-4" style="color:#7c3aed;"></i><div class="fw-700 mt-1">300 m²</div><div class="small text-muted">Terreno</div></div></div>
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-building fs-4" style="color:#7c3aed;"></i><div class="fw-700 mt-1">2.000 m²</div><div class="small text-muted">Construcción</div></div></div>
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-palette fs-4" style="color:#7c3aed;"></i><div class="fw-700 mt-1">Exclusivo</div><div class="small text-muted">Diseño</div></div></div>
+          <div class="col-6 col-md-3"><div class="text-center p-3 bg-light rounded-3"><i class="bi bi-stars fs-4" style="color:#7c3aed;"></i><div class="fw-700 mt-1">Lujo</div><div class="small text-muted">Categoría</div></div></div>
+        </div>
+        <h6 class="fw-700 mb-2">Descripción</h6>
+        <p class="text-muted">Diseño exclusivo de Fredy Mamani — estilo Cholet. Arquitectura de lujo con detalles artísticos únicos. Ubicación estratégica cerca del teleférico azul, parada UPEA. Un inmueble de lujo sin igual en El Alto.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <span class="badge" style="background:#7c3aed;"><i class="bi bi-palette me-1"></i>Fredy Mamani</span>
+          <span class="badge bg-warning text-dark"><i class="bi bi-telephone me-1"></i>70140070 — Mariel Matías</span>
+        </div>
+      </div>`
+  }
+};
+
+function abrirDetalle(n) {
+  const d = propDetails[n];
+  document.getElementById('modalDetalleTitle').innerHTML =
+    '<i class="bi bi-house-fill me-2"></i>' + d.title;
+  document.getElementById('modalDetalleBody').innerHTML = d.html;
+  document.getElementById('btnModalCita').onclick = () => abrirCita(d.prop);
+}
+
+// ─── ABRIR MODAL CITA ─────────────────────────────────────────────────
+function abrirCita(propNombre) {
+  document.getElementById('citaPropNombre').textContent = propNombre;
+  document.getElementById('mcAvailStatus').innerHTML = '';
+  ['mcNombre','mcCorreo','mcWsp','mcFecha'].forEach(id =>
+    document.getElementById(id).value = '');
+  document.getElementById('mcHora').value = '';
+}
+
+// ─── CONFIRMAR CITA MODAL ─────────────────────────────────────────────
+async function confirmarCitaModal() {
+  const nombre   = document.getElementById('mcNombre').value.trim();
+  const correo   = document.getElementById('mcCorreo').value.trim();
+  const pais     = document.getElementById('mcPais').value;
+  const wsp      = document.getElementById('mcWsp').value.trim();
+  const fecha    = document.getElementById('mcFecha').value;
+  const hora     = document.getElementById('mcHora').value;
+  const modalidad= document.getElementById('mcModalidad').value;
+  const propiedad= document.getElementById('citaPropNombre').textContent;
+
+  if (!nombre || !correo || !wsp || !fecha || !hora) {
+    alert('Por favor completa todos los campos requeridos.'); return;
+  }
+
+  // Verificar disponibilidad
+  const box = document.getElementById('mcAvailStatus');
+  box.innerHTML = '<div class="avail-check"><i class="bi bi-clock-history me-2"></i>Verificando...</div>';
+  const disponible = await checkAvailability(fecha, hora, box);
+  if (!disponible) return;
+
+  // Enviar
+  document.getElementById('btnConfirmarCita').disabled = true;
+  document.getElementById('btnConfirmarCita').innerHTML =
+    '<span class="spinner-border spinner-border-sm me-2"></span>Enviando...';
+
+  await enviarDatos({
+    nombre, correo,
+    whatsapp: pais + wsp,
+    propiedad, fecha, hora, modalidad,
+    mensaje: '', esCita: true
+  });
+
+  bootstrap.Modal.getInstance(document.getElementById('modalCita')).hide();
+  mostrarToast('✅ ¡Cita agendada! Te contactaremos por WhatsApp y Gmail.', 'success');
+  document.getElementById('btnConfirmarCita').disabled = false;
+  document.getElementById('btnConfirmarCita').innerHTML =
+    '<i class="bi bi-calendar-check me-1"></i>Confirmar Cita';
+}
+
+// ─── ENVIAR CONTACTO (formulario principal) ───────────────────────────
+async function enviarContacto() {
+  const nombre    = document.getElementById('cNombre').value.trim();
+  const correo    = document.getElementById('cCorreo').value.trim();
+  const pais      = document.getElementById('cPais').value;
+  const wsp       = document.getElementById('cWsp').value.trim();
+  const propiedad = document.getElementById('cPropiedad').value;
+  const mensaje   = document.getElementById('cMensaje').value.trim();
+  const esCita    = document.getElementById('switchCita').checked;
+
+  // Validar
+  let ok = true;
+  const v = (id, errId, fn) => {
+    const val = document.getElementById(id).value.trim();
+    const err = document.getElementById(errId);
+    if (!fn(val)) { err.classList.remove('d-none'); ok=false; }
+    else err.classList.add('d-none');
+  };
+  v('cNombre','err-cNombre', x => x.length > 1);
+  v('cCorreo','err-cCorreo', x => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+  v('cWsp','err-cWsp', x => x.length > 4);
+  if (!ok) return;
+
+  let fecha='', hora='', modalidad='';
+  if (esCita) {
+    fecha    = document.getElementById('cFecha').value;
+    hora     = document.getElementById('cHora').value;
+    modalidad= document.getElementById('cModalidad').value;
+    if (!fecha || !hora) { alert('Completa la fecha y hora de la cita.'); return; }
+    const box = document.getElementById('availStatus');
+    const disponible = await checkAvailability(fecha, hora, box);
+    if (!disponible) return;
+  }
+
+  const btn = document.getElementById('btnEnviar');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando...';
+
+  await enviarDatos({ nombre, correo, whatsapp:pais+wsp, propiedad, fecha, hora, modalidad, mensaje, esCita });
+
+  document.getElementById('exito-contacto').classList.remove('d-none');
+  btn.disabled = false;
+  btn.innerHTML = '<i class="bi bi-send-fill me-2"></i>Enviar Consulta';
+}
+
+// ─── ENVIAR DATOS AL APPS SCRIPT ─────────────────────────────────────
+async function enviarDatos(data) {
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(data)
+    });
+  } catch(e) {
+    console.error('Error enviando datos:', e);
+  }
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────
+function mostrarToast(msg, tipo) {
+  const toastDiv = document.createElement('div');
+  toastDiv.className = `toast align-items-center text-white bg-${tipo==='success'?'success':'danger'} border-0 show`;
+  toastDiv.style.cssText = 'position:fixed;bottom:90px;right:20px;z-index:9999;min-width:280px;';
+  toastDiv.innerHTML = `<div class="d-flex"><div class="toast-body fw-600">${msg}</div>
+    <button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="this.parentElement.parentElement.remove()"></button></div>`;
+  document.body.appendChild(toastDiv);
+  setTimeout(() => toastDiv.remove(), 5000);
+}
+
+// ─── 3D TILT EN CARDS ─────────────────────────────────────────────────
+document.querySelectorAll('.tilt-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(1000px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-8px) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+</script>
+</body>
+</html>
